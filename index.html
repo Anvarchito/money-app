@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>MONEY_CONTROL</title>
+<script>
+  // Данные читаем из части ссылки после «#» до загрузки скрипта Telegram: на сервер она не отправляется
+  window.__MC_HASH = location.hash;
+  window.__MC_SEARCH = location.search;
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: var(--tg-theme-secondary-bg-color, #f0f0f4);
+    --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+    --text: var(--tg-theme-text-color, #191919);
+    --hint: var(--tg-theme-hint-color, #707579);
+    --accent: var(--tg-theme-button-color, #2481cc);
+    --accent-text: var(--tg-theme-button-text-color, #ffffff);
+    --link: var(--tg-theme-link-color, #2481cc);
+    --header: var(--tg-theme-section-header-text-color, var(--hint));
+    --danger: var(--tg-theme-destructive-text-color, #dc3c3d);
+    --line: rgba(11, 11, 11, 0.08);
+    --track: rgba(11, 11, 11, 0.07);
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+    --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+    --other: #b8b8b8;
+    --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+    --inc: var(--s1); --exp: var(--s2);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: var(--tg-theme-secondary-bg-color, #0b0b0b);
+    --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #191919));
+    --text: var(--tg-theme-text-color, #efefef);
+    --hint: var(--tg-theme-hint-color, #9c9c9c);
+    --line: rgba(255, 255, 255, 0.08);
+    --track: rgba(255, 255, 255, 0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --other: #5c5c5c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 12px 8px; }
+  .seg { display: flex; background: var(--track); border-radius: 10px; padding: 2px; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px;
+    padding: 7px 2px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .seg button.on { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  main { padding: 0 12px; }
+  .page { display: none; }
+  .page.on { display: block; }
+  .card { background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+  h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; color: var(--header);
+    margin: 18px 4px 6px; }
+  .hero-label { color: var(--hint); font-size: 14px; }
+  .hero { font-size: 34px; font-weight: 700; letter-spacing: -.01em; margin: 2px 0 4px; }
+  .sub { color: var(--hint); font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .tile { background: var(--card); border-radius: 12px; padding: 12px 14px; }
+  .tile .v { font-size: 20px; font-weight: 650; margin-top: 2px; }
+  .meter { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
+  .meter > div { height: 100%; border-radius: 4px; background: var(--accent); }
+  .meter.warn > div { background: var(--warning); }
+  .meter.over > div { background: var(--critical); }
+  .status { font-size: 13px; margin-top: 2px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 0; border-radius: 16px; padding: 6px 12px; background: var(--card); color: var(--text);
+    font: inherit; font-size: 13px; cursor: pointer; }
+  .chip.on { background: var(--accent); color: var(--accent-text); }
+  .donut-wrap { display: flex; justify-content: center; position: relative; margin: 4px 0 8px; }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; pointer-events: none; text-align: center; }
+  .donut-center .v { font-size: 20px; font-weight: 700; }
+  .seg-path { cursor: pointer; transition: opacity .15s; }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; flex: none; }
+  .lg-name { display: flex; align-items: center; min-width: 0; }
+  .pct { color: var(--hint); font-size: 13px; margin-left: 6px; }
+  .bars { width: 100%; height: 190px; display: block; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--hint); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; }
+  .tip { position: fixed; z-index: 20; pointer-events: none; background: var(--text); color: var(--card);
+    font-size: 13px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; display: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .search { width: 100%; border: 0; border-radius: 10px; padding: 10px 12px; font: inherit; background: var(--card);
+    color: var(--text); outline: none; margin-bottom: 8px; }
+  .search::placeholder { color: var(--hint); }
+  .day { display: flex; justify-content: space-between; color: var(--header); font-size: 13px; margin: 14px 4px 6px; }
+  .tx-cat { font-size: 13px; color: var(--hint); }
+  .inc { color: var(--good); }
+  .empty { text-align: center; color: var(--hint); padding: 28px 12px; }
+  .goal-top { display: flex; justify-content: space-between; gap: 8px; }
+  .muted { color: var(--hint); }
+  .err { margin: 40px 20px; text-align: center; color: var(--hint); }
+  .table-toggle { background: none; border: 0; color: var(--link); font: inherit; font-size: 13px; padding: 6px 0 0;
+    cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+  th, td { text-align: right; padding: 5px 2px; border-top: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--hint); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <div class="seg" role="tablist">
+    <button class="on" data-p="overview">Обзор</button>
+    <button data-p="cats">Категории</button>
+    <button data-p="hist">История</button>
+    <button data-p="goals">Цели и долги</button>
+  </div>
+</div>
+<main id="app"><div class="err">Загрузка…</div></main>
+<div class="tip" id="tip"></div>
+
+<script>
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const root = document.documentElement;
+  function applyTheme() {
+    const dark = tg && tg.colorScheme ? tg.colorScheme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "dark" : "light";
+  }
+  applyTheme();
+  if (tg) {
+    tg.ready(); tg.expand();
+    tg.onEvent("themeChanged", applyTheme);
+    try { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); } catch (e) {}
+  }
+
+  const app = document.getElementById("app");
+  const tip = document.getElementById("tip");
+  const nf = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+  const money = v => (v < 0 ? "−" : "") + nf.format(Math.abs(Math.round(v))) + " ₽";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const MON_S = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
+  const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+
+  function findData() {
+    const parts = (window.__MC_HASH || "").replace(/^#/, "").split("&")
+      .concat((window.__MC_SEARCH || "").replace(/^\?/, "").split("&"));
+    for (const p of parts) if (p.startsWith("d=")) return p.slice(2);
+    return null;
+  }
+
+  async function decode(s) {
+    const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4);
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(stream).text());
+  }
+
+  function showTip(text, x, y) {
+    tip.textContent = text; tip.style.display = "block";
+    const w = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8) + "px";
+    tip.style.top = Math.max(8, y - 44) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+  document.addEventListener("scroll", hideTip, true);
+
+  function meter(part, total) {
+    const pct = total > 0 ? part / total : 0;
+    const cls = pct > 1 ? "over" : pct >= 0.8 ? "warn" : "";
+    return `<div class="meter ${cls}"><div style="width:${Math.min(100, pct * 100).toFixed(1)}%"></div></div>`;
+  }
+
+  // ---------- Обзор ----------
+  function overview(D) {
+    const cur = D.m[D.m.length - 1] || ["", 0, 0];
+    let h = `<div class="card"><div class="hero-label">Свободно</div><div class="hero">${money(D.free)}</div>`;
+    if (D.saved > 0) h += `<div class="sub">Ещё отложено на цели: ${money(D.saved)}</div>`;
+    h += `<div class="sub">Обновлено ${esc(D.at.slice(8, 10) + "." + D.at.slice(5, 7) + " в " + D.at.slice(11))}</div></div>`;
+
+    if (D.bud) {
+      const [b, spent, leftToday, leftMonth, days] = D.bud;
+      let status;
+      if (leftMonth < 0) status = `<div class="status">🔴 Бюджет превышен на ${money(-leftMonth)}</div>`;
+      else if (leftToday >= 0) status = `<div class="status">✅ Сегодня можно потратить ещё <b>${money(leftToday)}</b></div>`;
+      else status = `<div class="status">⚠️ Сегодня потрачено на ${money(-leftToday)} больше дневной нормы</div>`;
+      h += `<h2>Бюджет на месяц</h2><div class="card">${status}${meter(spent, b)}
+        <div class="sub">Потрачено ${money(spent)} из ${money(b)} · осталось ${money(Math.max(0, leftMonth))} на ${days} дн.</div></div>`;
+    }
+
+    h += `<div class="tiles">
+      <div class="tile"><div class="sub">Доходы за ${MONTHS[+cur[0].slice(5, 7) - 1] || "месяц"}</div><div class="v">${money(cur[1])}</div></div>
+      <div class="tile"><div class="sub">Расходы за ${MONTHS[+cur[0].slice(5, 7) - 1] || "месяц"}</div><div class="v">${money(cur[2])}</div></div>
+    </div>`;
+    if (D.s >= 2) h += `<div class="card">🔥 Ведёте учёт <b>${D.s} дн. подряд</b>. Так держать!</div>`;
+
+    if (D.acc.length) {
+      h += `<h2>Счета</h2><div class="card">` + D.acc.map(a =>
+        `<div class="row"><span class="name">${esc(a[0])}${a[2] && D.acc.length > 1 ? " ⭐" : ""}</span><span class="val">${money(a[1])}</span></div>`).join("") + `</div>`;
+    }
+    if (D.l.length) {
+      h += `<h2>Лимиты на месяц</h2><div class="card">` + D.l.map(([ci, lim, sp]) => {
+        const mark = sp > lim ? "🔴 " : sp >= lim * 0.8 ? "⚠️ " : "";
+        return `<div style="padding:8px 0"><div class="goal-top"><span class="name">${mark}${esc(D.c[ci])}</span>
+          <span class="val">${money(sp)} <span class="muted">из ${money(lim)}</span></span></div>${meter(sp, lim)}</div>`;
+      }).join("") + `</div>`;
+    }
+    return h;
+  }
+
+  // ---------- Категории ----------
+  let catMonth = null;
+  function categories(D) {
+    const months = Object.keys(D.cm).sort().reverse();
+    if (!months.length) return `<div class="empty">Пока нет расходов.<br>Запишите траты в боте, и здесь появится разбивка.</div>`;
+    if (!catMonth || !D.cm[catMonth]) catMonth = months[0];
+    let h = `<div class="chips">` + months.map(m =>
+      `<button class="chip ${m === catMonth ? "on" : ""}" data-month="${m}">${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</button>`).join("") + `</div>`;
+
+    const rows = D.cm[catMonth];
+    const total = rows.reduce((s, r) => s + r[1], 0);
+    const top = rows.slice(0, 7);
+    const rest = rows.slice(7).reduce((s, r) => s + r[1], 0);
+    const items = top.map((r, i) => ({ name: D.c[r[0]], v: r[1], color: css(SERIES[i]) }));
+    if (rest > 0) items.push({ name: "Остальное", v: rest, color: css("--other") });
+
+    h += `<div class="card"><div class="donut-wrap">${donut(items, total)}
+      <div class="donut-center"><div class="sub">Расходы</div><div class="v">${money(total)}</div></div></div>`;
+    h += items.map((it, i) => `<div class="row" data-seg="${i}"><span class="lg-name"><span class="legend-dot" style="background:${it.color}"></span>
+      <span class="name">${esc(it.name)}</span></span><span class="val">${money(it.v)}<span class="pct">${Math.round(it.v / total * 100)}%</span></span></div>`).join("");
+    h += `</div>`;
+
+    h += `<h2>Доходы и расходы по месяцам</h2><div class="card">${monthBars(D.m)}
+      <div class="legend"><span><span class="legend-dot" style="background:var(--inc)"></span>Доходы</span>
+      <span><span class="legend-dot" style="background:var(--exp)"></span>Расходы</span></div>
+      <button class="table-toggle" id="tblBtn">Показать таблицей</button><div id="tbl" hidden>${monthTable(D.m)}</div></div>`;
+    return h;
+  }
+
+  function donut(items, total) {
+    const size = 200, r = 80, w = 26, cx = size / 2, cy = size / 2;
+    const gap = items.length > 1 ? 0.012 : 0;
+    let a = -Math.PI / 2, out = "";
+    items.forEach((it, i) => {
+      const frac = it.v / total;
+      const a0 = a + gap, a1 = a + frac * 2 * Math.PI - gap;
+      a += frac * 2 * Math.PI;
+      if (a1 <= a0) return;
+      if (frac >= 0.9999) {
+        out += `<circle class="seg-path" data-i="${i}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${w}"/>`;
+        return;
+      }
+      const p = ang => [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1);
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      out += `<path class="seg-path" data-i="${i}" d="M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${large} 1 ${x1.toFixed(2)},${y1.toFixed(2)}"
+        fill="none" stroke="${it.color}" stroke-width="${w}"/>`;
+    });
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Расходы по категориям">${out}</svg>`;
+  }
+
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= v) return k * p;
+    return 10 * p;
+  }
+  const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".0", "") + " млн" : v >= 1e3 ? Math.round(v / 1e3) + "к" : String(Math.round(v));
+
+  function monthBars(M) {
+    const months = M.filter(m => m[1] || m[2]);
+    const data = months.length ? M.slice(M.findIndex(m => m[1] || m[2])) : M.slice(-6);
+    const W = 340, H = 190, padL = 34, padB = 20, padT = 8;
+    const max = niceMax(Math.max(1, ...data.map(m => Math.max(m[1], m[2]))));
+    const plotW = W - padL - 4, plotH = H - padB - padT;
+    const gw = plotW / data.length, bw = Math.max(3, Math.min(14, (gw - 6) / 2));
+    let g = "";
+    for (let i = 0; i <= 2; i++) {
+      const y = padT + plotH - plotH * i / 2;
+      g += `<line x1="${padL}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>
+        <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--hint)">${short(max * i / 2)}</text>`;
+    }
+    const bar = (x, v, color, label) => {
+      const h = v > 0 ? Math.max(2, plotH * v / max) : 0;
+      const y = padT + plotH - h, r = Math.min(4, bw / 2, h);
+      if (!h) return "";
+      return `<path d="M${x},${padT + plotH} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${padT + plotH} Z" fill="${color}"/>`;
+    };
+    data.forEach((m, i) => {
+      const x = padL + gw * i + (gw - bw * 2 - 2) / 2;
+      const label = `${MONTHS[+m[0].slice(5, 7) - 1]} ${m[0].slice(0, 4)}: доходы ${money(m[1])}, расходы ${money(m[2])}`;
+      g += `<g class="mbar" data-tip="${esc(label)}">${bar(x, m[1], "var(--inc)")}${bar(x + bw + 2, m[2], "var(--exp)")}
+        <rect x="${padL + gw * i}" y="${padT}" width="${gw}" height="${plotH + padB}" fill="transparent"/></g>
+        <text x="${padL + gw * i + gw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="var(--hint)">${MON_S[+m[0].slice(5, 7) - 1]}</text>`;
+    });
+    return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Доходы и расходы по месяцам">${g}</svg>`;
+  }
+
+  function monthTable(M) {
+    return `<table><tr><th>Месяц</th><th>Доходы</th><th>Расходы</th><th>Разница</th></tr>` +
+      M.filter(m => m[1] || m[2]).reverse().map(m =>
+        `<tr><td>${MON_S[+m[0].slice(5, 7) - 1]} ${m[0].slice(0, 4)}</td><td>${money(m[1])}</td><td>${money(m[2])}</td><td>${money(m[1] - m[2])}</td></tr>`).join("") +
+      `</table>`;
+  }
+
+  // ---------- История ----------
+  let q = "", qCat = -1;
+  function history(D) {
+    const usedCats = [...new Set(D.tx.map(t => t[3]))];
+    let h = `<input class="search" id="q" type="search" placeholder="🔍 Поиск: такси, кафе…" value="${esc(q)}">`;
+    h += `<div class="chips"><button class="chip ${qCat < 0 ? "on" : ""}" data-cat="-1">Все</button>` +
+      usedCats.map(ci => `<button class="chip ${qCat === ci ? "on" : ""}" data-cat="${ci}">${esc(D.c[ci])}</button>`).join("") + `</div>`;
+    h += `<div id="txlist">${txList(D)}</div>`;
+    return h;
+  }
+
+  function txList(D) {
+    const ql = q.trim().toLowerCase();
+    const list = D.tx.filter(t => (qCat < 0 || t[3] === qCat) &&
+      (!ql || (t[4] + " " + D.c[t[3]] + " " + t[5]).toLowerCase().includes(ql)));
+    if (!list.length) return `<div class="empty">Ничего не найдено</div>`;
+    const exp = list.filter(t => !t[1]).reduce((s, t) => s + t[2], 0);
+    const inc = list.filter(t => t[1]).reduce((s, t) => s + t[2], 0);
+    let h = (ql || qCat >= 0) ? `<div class="card"><div class="row"><span>Найдено: ${list.length}</span>
+      <span class="val">${exp ? "−" + money(exp) : ""} ${inc ? `<span class="inc">+${money(inc)}</span>` : ""}</span></div></div>` : "";
+    let day = null, buf = [];
+    const flush = () => {
+      if (!buf.length) return;
+      const ds = buf.filter(t => !t[1]).reduce((s, t) => s + t[2], 0);
+      const [y, m, d] = day.split("-");
+      h += `<div class="day"><span>${+d} ${MONTHS[+m - 1].replace(/ь$/, "я").replace(/й$/, "я").replace(/т$/, "та")}${y !== D.at.slice(0, 4) ? " " + y : ""}</span><span>${ds ? "−" + money(ds) : ""}</span></div><div class="card">` +
+        buf.map(t => `<div class="row"><span class="name">${esc(t[4] || D.c[t[3]])}<br><span class="tx-cat">${esc(D.c[t[3]])} · ${t[0].slice(11)}${D.acc.length > 1 && t[5] ? " · " + esc(t[5]) : ""}</span></span>
+          <span class="val ${t[1] ? "inc" : ""}">${t[1] ? "+" : "−"}${money(t[2])}</span></div>`).join("") + `</div>`;
+      buf = [];
+    };
+    for (const t of list) {
+      const d = t[0].slice(0, 10);
+      if (d !== day) { flush(); day = d; }
+      buf.push(t);
+    }
+    flush();
+    if (D.tx.length >= 15) h += `<div class="empty">Показаны последние ${D.tx.length} операций.<br>Полная история — в боте: 📜 История и 🔍 Поиск.</div>`;
+    return h;
+  }
+
+  // ---------- Цели и долги ----------
+  function goals(D) {
+    let h = `<h2>Цели</h2>`;
+    if (!D.g.length) h += `<div class="card muted">Целей пока нет. Создайте их в боте: 🎯 Цели → ➕ Новая цель.</div>`;
+    else h += D.g.map(([title, target, saved, deadline]) => {
+      const left = Math.max(0, target - saved);
+      let extra = left > 0 ? `Осталось ${money(left)}` : "🎉 Цель достигнута!";
+      if (deadline && left > 0) {
+        const dl = new Date(deadline + "T00:00:00"), now = new Date();
+        const months = Math.max(1, (dl.getFullYear() - now.getFullYear()) * 12 + dl.getMonth() - now.getMonth());
+        extra += ` · до ${deadline.slice(8, 10)}.${deadline.slice(5, 7)}.${deadline.slice(0, 4)}, по ${money(left / months)} в месяц`;
+      }
+      return `<div class="card"><div class="goal-top"><b>${esc(title)}</b><span class="val">${Math.round(saved / target * 100)}%</span></div>
+        ${meter(Math.min(saved, target), target).replace('class="meter ', 'class="meter goal ')}<div class="sub">${money(saved)} из ${money(target)} · ${extra}</div></div>`;
+    }).join("");
+
+    h += `<h2>Долги</h2>`;
+    if (!D.d.length) h += `<div class="card muted">Открытых долгов нет. Записать: «дал в долг Пете 5000» или «занял у мамы 10000».</div>`;
+    else {
+      const owed = D.d.filter(d => d[0]).reduce((s, d) => s + d[2], 0);
+      const owe = D.d.filter(d => !d[0]).reduce((s, d) => s + d[2], 0);
+      h += `<div class="tiles"><div class="tile"><div class="sub">Вам должны</div><div class="v">${money(owed)}</div></div>
+        <div class="tile"><div class="sub">Вы должны</div><div class="v">${money(owe)}</div></div></div><div class="card">`;
+      const today = new Date().toISOString().slice(0, 10);
+      h += D.d.map(([lent, person, left, due]) => {
+        const late = due && due < today ? " ⏰ срок прошёл" : "";
+        return `<div class="row"><span class="name">${lent ? "🟢 Дали " : "🔴 Взяли у "}${esc(person)}<br>
+          <span class="tx-cat">${due ? "до " + due.slice(8, 10) + "." + due.slice(5, 7) + late : "без срока"}</span></span><span class="val">${money(left)}</span></div>`;
+      }).join("") + `</div>`;
+    }
+    return h;
+  }
+
+  // ---------- каркас ----------
+  let D = null, page = "overview";
+  const PAGES = { overview, cats: categories, hist: history, goals };
+
+  function render() {
+    hideTip();
+    app.innerHTML = `<div class="page on">${PAGES[page](D)}</div>`;
+    bind();
+  }
+
+  function bind() {
+    app.querySelectorAll("[data-month]").forEach(b => b.onclick = () => { catMonth = b.dataset.month; render(); });
+    app.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { qCat = +b.dataset.cat; render(); });
+    const qi = document.getElementById("q");
+    if (qi) qi.oninput = () => { q = qi.value; document.getElementById("txlist").innerHTML = txList(D); };
+    const tb = document.getElementById("tblBtn");
+    if (tb) tb.onclick = () => { const t = document.getElementById("tbl"); t.hidden = !t.hidden;
+      tb.textContent = t.hidden ? "Показать таблицей" : "Скрыть таблицу"; };
+    // Подсказки: сегменты кольца и строки легенды
+    const segs = app.querySelectorAll(".seg-path");
+    const rows = app.querySelectorAll("[data-seg]");
+    const focus = i => { segs.forEach(s => s.style.opacity = (i < 0 || +s.dataset.i === i) ? 1 : 0.3); };
+    segs.forEach(s => {
+      const i = +s.dataset.i, r = rows[i];
+      const text = r ? r.querySelector(".name").textContent + ": " + r.querySelector(".val").textContent : "";
+      s.addEventListener("pointerenter", e => { focus(i); showTip(text, e.clientX, e.clientY); });
+      s.addEventListener("pointerdown", e => { focus(i); showTip(text, e.clientX, e.clientY); });
+      s.addEventListener("pointerleave", () => { focus(-1); hideTip(); });
+    });
+    rows.forEach(r => {
+      r.addEventListener("pointerenter", () => focus(+r.dataset.seg));
+      r.addEventListener("pointerleave", () => focus(-1));
+    });
+    app.querySelectorAll(".mbar").forEach(g => {
+      const on = e => { app.querySelectorAll(".mbar").forEach(o => o.style.opacity = o === g ? 1 : 0.45); showTip(g.dataset.tip, e.clientX, e.clientY); };
+      g.addEventListener("pointerenter", on); g.addEventListener("pointerdown", on);
+      g.addEventListener("pointerleave", () => { app.querySelectorAll(".mbar").forEach(o => o.style.opacity = 1); hideTip(); });
+    });
+  }
+
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
+    page = b.dataset.p; window.scrollTo(0, 0);
+    if (D) render();
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+  });
+  document.addEventListener("pointerdown", e => { if (!e.target.closest(".seg-path,.mbar")) hideTip(); });
+
+  const raw = findData();
+  if (!raw) {
+    app.innerHTML = `<div class="err">Откройте приложение из бота: ☰ Ещё → 📱 Открыть приложение или команда /app.</div>`;
+    return;
+  }
+  if (typeof DecompressionStream === "undefined") {
+    app.innerHTML = `<div class="err">Обновите Telegram и систему телефона: этот браузер слишком старый для приложения.</div>`;
+    return;
+  }
+  decode(raw).then(d => { D = d; render(); })
+    .catch(() => { app.innerHTML = `<div class="err">Не удалось прочитать данные. Откройте приложение из бота ещё раз.</div>`; });
+})();
+</script>
+</body>
+</html>

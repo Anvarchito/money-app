@@ -14,32 +14,32 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f2f4f7;
+    --bg: #eef1f5;
     --card: #ffffff;
-    --text: #15191e;
-    --hint: #6e7781;
+    --text: #141a21;
+    --hint: #6b7480;
     --line: rgba(15, 20, 30, 0.08);
     --track: rgba(15, 20, 30, 0.07);
-    --field: #f2f4f7;
-    --brand1: #0f9f7a; --brand2: #1f74c4;
-    --accent: #12867a;
-    --accent-soft: rgba(18, 134, 122, 0.12);
+    --field: #f1f3f6;
+    --brand1: #0e9f7b; --brand2: #1d6fc2; --brand3: #4b4fd6;
+    --accent: #11867a;
+    --accent-soft: rgba(17, 134, 122, 0.12);
     --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
     --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
     --other: #b8b8b8;
-    --good: #0b9e3a; --warning: #e9a400; --critical: #dc3c3d;
+    --good: #0b9e3a; --warning: #e39b00; --critical: #dc3c3d;
     --inc: var(--s1); --exp: var(--s2);
-    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 2px 10px rgba(16, 24, 40, .05);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 14px rgba(16, 24, 40, .06);
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0e1013;
-    --card: #1a1d22;
+    --bg: #0d0f12;
+    --card: #191c21;
     --text: #eef0f2;
     --hint: #9aa1a9;
     --line: rgba(255, 255, 255, 0.08);
     --track: rgba(255, 255, 255, 0.10);
-    --field: #24282e;
+    --field: #23272d;
     --accent: #2bb7a3;
     --accent-soft: rgba(43, 183, 163, 0.16);
     --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
@@ -51,53 +51,72 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   button { font: inherit; color: inherit; }
-  main { padding: 12px 14px 8px; max-width: 640px; margin: 0 auto; }
-  .card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin: 0 0 12px; box-shadow: var(--shadow); }
-  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--hint);
-    margin: 20px 4px 8px; display: flex; justify-content: space-between; align-items: center; }
-  h2 .link { text-transform: none; letter-spacing: 0; font-weight: 500; }
+  main { padding: 6px 14px 8px; max-width: 640px; margin: 0 auto; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 12px; }
+  .top .ttl { font-size: 22px; font-weight: 750; letter-spacing: -.01em; }
+  .top .dt { color: var(--hint); font-size: 13px; }
+  .iconbtn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--card); box-shadow: var(--shadow);
+    cursor: pointer; font-size: 17px; display: grid; place-items: center; }
+  .card { background: var(--card); border-radius: 18px; padding: 14px 16px; margin: 0 0 12px; box-shadow: var(--shadow); }
+  h2 { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--hint);
+    margin: 22px 4px 8px; display: flex; justify-content: space-between; align-items: center; }
+  h2 .link { text-transform: none; letter-spacing: 0; font-weight: 550; }
   .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font-size: 14px; }
   .sub { color: var(--hint); font-size: 13px; }
   .muted { color: var(--hint); }
-  .inc { color: var(--good); }
+  .inc, .up-good { color: var(--good); }
+  .up-bad { color: var(--critical); }
 
-  /* верхняя карточка баланса */
-  .hero { position: relative; color: #fff; border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 14px;
-    background: linear-gradient(135deg, var(--brand1), var(--brand2)); box-shadow: 0 8px 24px rgba(20, 110, 140, .25); }
+  /* карточка баланса */
+  .hero { position: relative; overflow: hidden; color: #fff; border-radius: 24px; padding: 18px 18px 14px; margin-bottom: 14px;
+    background: linear-gradient(140deg, var(--brand1) 0%, var(--brand2) 60%, var(--brand3) 100%);
+    box-shadow: 0 10px 28px rgba(29, 111, 194, .28); }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+  .hero::before { width: 220px; height: 220px; right: -70px; top: -90px; }
+  .hero::after { width: 140px; height: 140px; right: 40px; bottom: -80px; }
+  .hero > * { position: relative; z-index: 1; }
   .hero .lbl { opacity: .85; font-size: 14px; }
-  .hero .big { font-size: 36px; font-weight: 750; letter-spacing: -.02em; margin: 2px 0 2px; font-variant-numeric: tabular-nums; }
+  .hero .big { font-size: 38px; font-weight: 780; letter-spacing: -.02em; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
   .hero .meta { font-size: 13px; opacity: .85; }
-  .hero .pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-  .hero .pill { background: rgba(255, 255, 255, .16); border-radius: 12px; padding: 8px 10px; }
-  .hero .pill .v { font-weight: 650; font-size: 16px; font-variant-numeric: tabular-nums; }
-  .hero .pill .k { font-size: 12px; opacity: .85; }
-  .refresh { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
-    border: 0; background: rgba(255, 255, 255, .18); color: #fff; font-size: 17px; cursor: pointer; }
+  .spark { display: block; width: 100%; height: 46px; margin: 8px 0 2px; }
+  .spark-l { display: flex; justify-content: space-between; font-size: 11.5px; opacity: .8; }
+  .hero .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .hero .pill { background: rgba(255, 255, 255, .15); border-radius: 13px; padding: 8px 10px; backdrop-filter: blur(4px); }
+  .hero .pill .v { font-weight: 680; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hero .pill .k { font-size: 11.5px; opacity: .85; }
 
   /* быстрые действия */
-  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-  .act { border: 0; background: var(--card); border-radius: 16px; padding: 12px 4px 10px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; box-shadow: var(--shadow);
-    transition: transform .1s; }
-  .act:active { transform: scale(.96); }
-  .act .ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 21px; }
-  .ic.e { background: rgba(244, 114, 48, .14); } .ic.i { background: rgba(11, 158, 58, .13); }
-  .ic.g { background: rgba(37, 125, 224, .13); } .ic.d { background: rgba(106, 76, 226, .13); }
+  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .act { border: 0; background: var(--card); border-radius: 18px; padding: 12px 4px 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 550;
+    box-shadow: var(--shadow); transition: transform .1s; }
+  .act:active, .fav:active, .cat:active { transform: scale(.96); }
+  .act .ic { width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; font-size: 21px; }
+  .ic.e { background: rgba(244, 114, 48, .15); } .ic.i { background: rgba(11, 158, 58, .14); }
+  .ic.g { background: rgba(37, 125, 224, .14); } .ic.d { background: rgba(106, 76, 226, .14); }
+  .favs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; margin: 0 -2px; }
+  .favs::-webkit-scrollbar { display: none; }
+  .fav { flex: none; border: 0; background: var(--card); border-radius: 14px; padding: 8px 12px 8px 8px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow); text-align: left; transition: transform .1s; }
+  .fav .emo { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+  .fav .n { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fav .a { font-size: 12.5px; color: var(--hint); font-variant-numeric: tabular-nums; }
 
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; }
   .row + .row { border-top: 1px solid var(--line); }
   .row.tap { cursor: pointer; }
   .row .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row .val { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 550; }
+  .row .val { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; text-align: right; }
   .txi { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .emo { width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--field); display: grid;
-    place-items: center; font-size: 18px; }
-  .tx-cat { font-size: 12.5px; color: var(--hint); }
+  .emo { width: 40px; height: 40px; flex: none; border-radius: 13px; background: var(--field); display: grid;
+    place-items: center; font-size: 19px; }
+  .tx-cat { font-size: 12.5px; color: var(--hint); font-weight: 400; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .tile { background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
-  .tile .v { font-size: 19px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile { background: var(--card); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .tile .v { font-size: 19px; font-weight: 720; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .d { font-size: 12px; margin-top: 2px; }
   .meter { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; }
   .meter > div { height: 100%; border-radius: 4px; background: var(--accent); }
   .meter.warn > div { background: var(--warning); }
@@ -105,13 +124,17 @@
   .cta { display: flex; align-items: center; gap: 12px; cursor: pointer; }
   .cta .t { font-weight: 600; }
   .chev { margin-left: auto; color: var(--hint); font-size: 18px; }
-  .btn { border: 0; border-radius: 12px; padding: 12px 14px; font-weight: 600; cursor: pointer; background: var(--accent);
+  .btn { border: 0; border-radius: 13px; padding: 13px 14px; font-weight: 650; cursor: pointer; background: var(--accent);
     color: #fff; width: 100%; font-size: 15px; }
   .btn.soft { background: var(--accent-soft); color: var(--accent); }
   .btn.danger { background: rgba(220, 60, 61, .12); color: var(--critical); }
   .btn:disabled { opacity: .45; }
   .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .btns.three { grid-template-columns: 1fr 1fr 1fr; }
   .goal-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .ins { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+  .ins + .ins { border-top: 1px solid var(--line); }
+  .ins .emo { width: 34px; height: 34px; font-size: 16px; border-radius: 11px; }
 
   .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
@@ -122,18 +145,19 @@
   .donut-wrap { display: flex; justify-content: center; position: relative; margin: 4px 0 8px; }
   .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
     justify-content: center; pointer-events: none; text-align: center; }
-  .donut-center .v { font-size: 20px; font-weight: 700; }
+  .donut-center .v { font-size: 20px; font-weight: 720; }
   .seg-path { cursor: pointer; transition: opacity .15s; }
   .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; flex: none; }
   .lg-name { display: flex; align-items: center; min-width: 0; }
-  .pct { color: var(--hint); font-size: 13px; margin-left: 6px; font-weight: 400; }
+  .pct { color: var(--hint); font-size: 12.5px; font-weight: 400; display: block; }
   .bars { width: 100%; height: 190px; display: block; }
-  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--hint); margin-top: 6px; }
+  .dbars { width: 100%; height: 150px; display: block; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--hint); margin-top: 6px; flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; }
   .tip { position: fixed; z-index: 60; pointer-events: none; background: var(--text); color: var(--card);
     font-size: 13px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; display: none;
     box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
-  .search { width: 100%; border: 0; border-radius: 12px; padding: 11px 13px; font: inherit; background: var(--card);
+  .search { width: 100%; border: 0; border-radius: 14px; padding: 12px 14px; font: inherit; background: var(--card);
     color: var(--text); outline: none; margin-bottom: 8px; box-shadow: var(--shadow); }
   .search::placeholder { color: var(--hint); }
   .day { display: flex; justify-content: space-between; color: var(--hint); font-size: 13px; margin: 16px 4px 6px; }
@@ -146,50 +170,58 @@
   th { color: var(--hint); font-weight: 500; }
 
   /* нижнее меню */
-  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card);
-    border-top: 1px solid var(--line); display: flex; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  nav { position: fixed; left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 20;
+    background: var(--card); border-radius: 22px; box-shadow: 0 6px 24px rgba(16, 24, 40, .16); display: flex; padding: 6px;
+    max-width: 620px; margin: 0 auto; }
   nav button { flex: 1; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column;
-    align-items: center; gap: 2px; font-size: 11.5px; color: var(--hint); padding: 4px 0; }
-  nav button .ni { font-size: 21px; filter: grayscale(1); opacity: .7; }
-  nav button.on { color: var(--accent); font-weight: 600; }
+    align-items: center; gap: 1px; font-size: 11px; color: var(--hint); padding: 5px 0; border-radius: 16px; }
+  nav button .ni { font-size: 20px; filter: grayscale(1); opacity: .65; }
+  nav button.on { color: var(--accent); font-weight: 650; background: var(--accent-soft); }
   nav button.on .ni { filter: none; opacity: 1; }
 
   /* всплывающее окно снизу */
-  .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .38); opacity: 0;
+  .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .4); opacity: 0;
     transition: opacity .2s; pointer-events: none; }
   .overlay.on { opacity: 1; pointer-events: auto; }
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--card); max-width: 640px;
-    margin: 0 auto; border-radius: 22px 22px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+    margin: 0 auto; border-radius: 24px 24px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
     transform: translateY(105%); transition: transform .25s cubic-bezier(.2, .8, .2, 1); max-height: 92vh; overflow-y: auto; }
   .sheet.on { transform: none; }
   .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--track); margin: 0 auto 10px; }
-  .sheet h3 { margin: 4px 0 14px; font-size: 19px; display: flex; justify-content: space-between; align-items: center; }
-  .x { border: 0; background: var(--field); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; }
-  .amount { display: flex; align-items: baseline; gap: 6px; background: var(--field); border-radius: 14px; padding: 10px 14px;
-    margin-bottom: 12px; }
+  .sheet h3 { margin: 4px 0 14px; font-size: 19px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .x { flex: none; border: 0; background: var(--field); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+  .amount { display: flex; align-items: center; gap: 6px; background: var(--field); border-radius: 16px; padding: 8px 8px 8px 14px;
+    margin-bottom: 6px; }
   .amount input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--text);
-    font-family: inherit; font-size: 32px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .amount span { font-size: 24px; font-weight: 700; color: var(--hint); }
-  .field { width: 100%; border: 0; border-radius: 12px; padding: 12px 13px; font: inherit; background: var(--field);
+    font-family: inherit; font-size: 32px; font-weight: 720; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .amount .cur { font-size: 24px; font-weight: 700; color: var(--hint); }
+  .ops { display: flex; gap: 4px; }
+  .ops button { border: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--card); cursor: pointer;
+    font-size: 18px; font-weight: 600; color: var(--accent); }
+  .calc { min-height: 18px; font-size: 13px; color: var(--hint); margin: 0 4px 10px; }
+  .field { width: 100%; border: 0; border-radius: 13px; padding: 12px 13px; font: inherit; background: var(--field);
     color: var(--text); outline: none; margin-bottom: 12px; }
   .field::placeholder { color: var(--hint); }
   .flabel { font-size: 13px; color: var(--hint); margin: 2px 2px 6px; }
-  .catgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-  .cat { border: 1.5px solid transparent; background: var(--field); border-radius: 12px; padding: 8px 4px; cursor: pointer;
-    font-size: 12.5px; line-height: 1.2; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 58px; }
-  .cat b { font-size: 20px; font-weight: 400; }
+  .catgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .cat { border: 1.5px solid transparent; background: var(--field); border-radius: 13px; padding: 8px 2px; cursor: pointer;
+    font-size: 11.5px; line-height: 1.15; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 62px;
+    transition: transform .1s; overflow-wrap: anywhere; text-align: center; }
+  .cat b { font-size: 21px; font-weight: 400; }
   .cat.on { border-color: var(--accent); background: var(--accent-soft); }
-  .seg2 { display: flex; background: var(--field); border-radius: 12px; padding: 3px; margin-bottom: 12px; }
+  .seg2 { display: flex; background: var(--field); border-radius: 13px; padding: 3px; margin-bottom: 12px; }
   .seg2 button { flex: 1; border: 0; background: none; padding: 9px 4px; border-radius: 10px; cursor: pointer; font-size: 14px; }
-  .seg2 button.on { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .seg2 button.on { background: var(--card); font-weight: 650; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
   .pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .pchips .chip { box-shadow: none; background: var(--field); }
-  .pchips .chip.on { background: var(--accent); }
-  .note { background: var(--accent-soft); border-radius: 12px; padding: 12px 13px; font-size: 14px; margin-bottom: 12px; }
+  .pchips .chip.on { background: var(--accent); color: #fff; }
+  .note { background: var(--accent-soft); border-radius: 13px; padding: 12px 13px; font-size: 14px; margin-bottom: 12px; }
   .toast { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -80px); z-index: 70; background: var(--text);
     color: var(--card); padding: 10px 14px; border-radius: 12px; font-size: 14px; transition: transform .25s; max-width: 90vw; }
   .toast.on { transform: translate(-50%, 0); }
   .ring { flex: none; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 8px; margin-left: 6px;
+    background: var(--field); color: var(--hint); vertical-align: 1px; }
 </style>
 </head>
 <body>
@@ -198,7 +230,7 @@
   <button class="on" data-p="home"><span class="ni">🏠</span>Главная</button>
   <button data-p="stats"><span class="ni">📊</span>Аналитика</button>
   <button data-p="hist"><span class="ni">📜</span>История</button>
-  <button data-p="goals"><span class="ni">🎯</span>Цели и долги</button>
+  <button data-p="goals"><span class="ni">🎯</span>Цели</button>
 </nav>
 <div class="overlay" id="ov"></div>
 <div class="sheet" id="sheet"></div>
@@ -213,7 +245,7 @@
     const dark = tg && tg.colorScheme ? tg.colorScheme === "dark"
       : window.matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "dark" : "light";
-    if (tg) try { tg.setHeaderColor(dark ? "#0e1013" : "#f2f4f7"); tg.setBackgroundColor(dark ? "#0e1013" : "#f2f4f7"); } catch (e) {}
+    if (tg) try { tg.setHeaderColor(dark ? "#0d0f12" : "#eef1f5"); tg.setBackgroundColor(dark ? "#0d0f12" : "#eef1f5"); } catch (e) {}
   }
   applyTheme();
   if (tg) { tg.ready(); tg.expand(); tg.onEvent("themeChanged", applyTheme); }
@@ -221,18 +253,24 @@
   const $ = id => document.getElementById(id);
   const app = $("app"), tip = $("tip"), sheet = $("sheet"), ov = $("ov");
   const nf = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+  const nf2 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
   const money = v => (v < 0 ? "−" : "") + nf.format(Math.abs(Math.round(v))) + " ₽";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
   const MON_G = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const MON_P = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"];
   const MON_S = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const WD = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
   const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
   const css = v => getComputedStyle(root).getPropertyValue(v).trim();
   const haptic = t => { try { tg.HapticFeedback.impactOccurred(t || "light"); } catch (e) {} };
   const localISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  const today = localISO(new Date());
+  const now = new Date();
+  const today = localISO(now);
   const yesterday = localISO(new Date(Date.now() - 864e5));
   const fmtDate = iso => `${+iso.slice(8, 10)} ${MON_G[+iso.slice(5, 7) - 1]}${iso.slice(0, 4) !== today.slice(0, 4) ? " " + iso.slice(0, 4) : ""}`;
+  const daysIn = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m, 0).getDate(); };
+  const prevYM = ym => { let [y, m] = ym.split("-").map(Number); m--; if (!m) { m = 12; y--; } return `${y}-${String(m).padStart(2, "0")}`; };
   // «🛒 Продукты» → ["🛒", "Продукты"]
   function splitCat(name) {
     const m = String(name).match(/^(\P{L}+?)\s+(.+)$/u);
@@ -278,100 +316,152 @@
     const t = $("toast"); t.textContent = text; t.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200);
   }
+  // Сумма с подсчётом: «250+180», «1,5к», «3*400»
   function parseAmount(s) {
-    const v = parseFloat(String(s).replace(/\s/g, "").replace(",", ".").replace(/[кk]$/i, "e3"));
-    return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0;
+    const x = String(s).toLowerCase().replace(/\s/g, "").replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/")
+      .replace(/[−–]/g, "-").replace(/(\d+(?:\.\d+)?)[кk]/g, (m, n) => String(n * 1000));
+    if (!x || !/^[\d.+\-*/]+$/.test(x)) return 0;
+    const toks = x.match(/\d+(?:\.\d+)?|[+\-*/]/g);
+    if (!toks || toks.join("") !== x) return 0;
+    let total = 0, i = 0, sign = 1;
+    while (i < toks.length) {
+      const t = toks[i];
+      if (t === "+" || t === "-") { sign = t === "-" ? -1 : 1; i++; continue; }
+      if (t === "*" || t === "/") return 0;
+      let v = parseFloat(t); i++;
+      while ((toks[i] === "*" || toks[i] === "/") && toks[i + 1] !== undefined) {
+        const n = parseFloat(toks[i + 1]);
+        if (isNaN(n) || (toks[i] === "/" && !n)) return 0;
+        v = toks[i] === "*" ? v * n : v / n; i += 2;
+      }
+      if (toks[i] === "*" || toks[i] === "/") i++;
+      total += sign * v; sign = 1;
+    }
+    return isFinite(total) && total > 0 ? Math.round(total * 100) / 100 : 0;
   }
 
   // ---------- всплывающее окно ----------
   function openSheet(title, html) {
-    sheet.innerHTML = `<div class="grab"></div><h3>${esc(title)}<button class="x" id="xBtn" aria-label="Закрыть">✕</button></h3>${html}`;
+    sheet.innerHTML = `<div class="grab"></div><h3><span>${esc(title)}</span><button class="x" id="xBtn" aria-label="Закрыть">✕</button></h3>${html}`;
     $("xBtn").onclick = closeSheet;
     ov.classList.add("on"); sheet.classList.add("on");
-    if (tg && tg.BackButton) { tg.BackButton.show(); }
+    if (tg && tg.BackButton) tg.BackButton.show();
     haptic("light");
   }
   function closeSheet() {
     ov.classList.remove("on"); sheet.classList.remove("on");
     if (tg && tg.BackButton) tg.BackButton.hide();
-    document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
   ov.onclick = closeSheet;
   if (tg && tg.BackButton) tg.BackButton.onClick(closeSheet);
   const amountField = (val, ph) => `<div class="amount"><input id="amt" inputmode="decimal" autocomplete="off"
-    placeholder="${ph || "0"}" value="${val || ""}"><span>₽</span></div>`;
+    placeholder="${ph || "0"}" value="${val || ""}"><span class="cur">₽</span>
+    <span class="ops"><button type="button" data-op="+">+</button><button type="button" data-op="−">−</button></span></div>
+    <div class="calc" id="calc"></div>`;
+  function bindAmount() {
+    const a = $("amt"); if (!a) return;
+    const upd = () => { const v = parseAmount(a.value); $("calc").textContent = /[+\-−*/×]/.test(a.value.replace(/^-/, "")) && v ? `= ${nf2.format(v)} ₽` : ""; };
+    a.addEventListener("input", upd);
+    sheet.querySelectorAll("[data-op]").forEach(b => b.onclick = () => { a.value = a.value.trim() + b.dataset.op; a.focus(); upd(); });
+    upd();
+  }
   function focusAmount() { setTimeout(() => { const a = $("amt"); if (a) a.focus(); }, 280); }
   function confirmAsk(text, cb) {
     if (tg && tg.showConfirm && tg.platform !== "unknown") tg.showConfirm(text, ok => ok && cb());
     else if (window.confirm(text)) cb();
   }
+  function quickChips(vals) {
+    return `<div class="pchips">${vals.map(([v, label]) => `<button class="chip" data-q="${v}">${label || nf.format(v) + " ₽"}</button>`).join("")}</div>`;
+  }
+  function bindQuick() {
+    sheet.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("amt").value = b.dataset.q; $("amt").dispatchEvent(new Event("input")); });
+  }
+  function catGrid(list, sel) {
+    return `<div class="catgrid">` + list.map(ci => {
+      const [e, n] = splitCat(D.c[ci]);
+      return `<button class="cat ${ci === sel ? "on" : ""}" data-ci="${ci}"><b>${esc(e)}</b>${esc(n)}</button>`;
+    }).join("") + `</div>`;
+  }
 
-  // ---------- форма: расход или доход ----------
-  function txForm(kind) {
-    let k = kind, cat = null, day = today, acc = null;
+  // ---------- форма записи: новая, по шаблону или правка ----------
+  // preset: {amt, cat, cmt} для шаблона; {id, ...} — правка существующей записи
+  function txForm(kind, preset) {
+    preset = preset || {};
+    const edit = !!preset.id;
+    let k = kind, cat = preset.cat !== undefined ? preset.cat : null, day = today;
     const def = D.acc.find(a => a[2]);
-    acc = def ? def[3] : null;
+    let acc = def ? def[3] : null;
+    let amt = preset.amt ? String(preset.amt) : "", cmt = preset.cmt || "";
     function draw() {
-      const list = (k === "i" ? D.ci : D.ce) || [];
-      if (cat === null || !list.includes(cat)) cat = list[0];
-      const amt = $("amt") ? $("amt").value : "";
-      const cmt = $("cmt") ? $("cmt").value : "";
-      let h = `<div class="seg2"><button data-k="e" class="${k === "e" ? "on" : ""}">➖ Расход</button>
+      const list = (k === "i" ? D.ci : D.ce).slice();
+      if (cat !== null && !list.includes(cat)) list.push(cat);
+      if (cat === null) cat = list[0];
+      if ($("amt")) amt = $("amt").value;
+      if ($("cmt")) cmt = $("cmt").value;
+      let h = edit ? "" : `<div class="seg2"><button data-k="e" class="${k === "e" ? "on" : ""}">➖ Расход</button>
         <button data-k="i" class="${k === "i" ? "on" : ""}">➕ Доход</button></div>`;
-      h += amountField(amt);
-      h += `<div class="flabel">Категория</div><div class="catgrid">` + list.map(ci => {
-        const [e, n] = splitCat(D.c[ci]);
-        return `<button class="cat ${ci === cat ? "on" : ""}" data-ci="${ci}"><b>${esc(e)}</b>${esc(n)}</button>`;
-      }).join("") + `</div>`;
+      h += amountField(esc(amt));
+      h += `<div class="flabel">Категория</div>${catGrid(list, cat)}`;
       h += `<input class="field" id="cmt" maxlength="100" placeholder="Комментарий, например «кофе с собой»" value="${esc(cmt)}">`;
-      h += `<div class="flabel">Когда</div><div class="pchips">
-        <button class="chip ${day === today ? "on" : ""}" data-day="${today}">Сегодня</button>
-        <button class="chip ${day === yesterday ? "on" : ""}" data-day="${yesterday}">Вчера</button>
-        <input type="date" id="dpick" class="chip ${day !== today && day !== yesterday ? "on" : ""}" max="${today}" value="${day}"></div>`;
-      if (D.acc.length > 1) {
-        h += `<div class="flabel">Счёт</div><div class="pchips">` + D.acc.map(a =>
-          `<button class="chip ${a[3] === acc ? "on" : ""}" data-acc="${a[3]}">${esc(a[0])}</button>`).join("") + `</div>`;
+      if (!edit) {
+        h += `<div class="flabel">Когда</div><div class="pchips">
+          <button class="chip ${day === today ? "on" : ""}" data-day="${today}">Сегодня</button>
+          <button class="chip ${day === yesterday ? "on" : ""}" data-day="${yesterday}">Вчера</button>
+          <input type="date" id="dpick" class="chip ${day !== today && day !== yesterday ? "on" : ""}" max="${today}" value="${day}"></div>`;
+        if (D.acc.length > 1) {
+          h += `<div class="flabel">Счёт</div><div class="pchips">` + D.acc.map(a =>
+            `<button class="chip ${a[3] === acc ? "on" : ""}" data-acc="${a[3]}">${esc(a[0])}</button>`).join("") + `</div>`;
+        }
       }
-      h += `<button class="btn" id="saveBtn">${k === "i" ? "Записать доход" : "Записать расход"}</button>`;
-      openSheet(k === "i" ? "Новый доход" : "Новый расход", h);
+      h += `<button class="btn" id="saveBtn">${edit ? "Сохранить изменения" : k === "i" ? "Записать доход" : "Записать расход"}</button>`;
+      openSheet(edit ? "Изменить запись" : k === "i" ? "Новый доход" : "Новый расход", h);
+      bindAmount();
       sheet.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { k = b.dataset.k; cat = null; draw(); });
       sheet.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => {
         cat = +b.dataset.ci; sheet.querySelectorAll("[data-ci]").forEach(x => x.classList.toggle("on", x === b)); haptic("soft"); });
       sheet.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { day = b.dataset.day; draw(); });
-      $("dpick").onchange = e => { if (e.target.value) { day = e.target.value; draw(); } };
+      if ($("dpick")) $("dpick").onchange = e => { if (e.target.value) { day = e.target.value; draw(); } };
       sheet.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => { acc = +b.dataset.acc; draw(); });
       $("saveBtn").onclick = () => {
         const v = parseAmount($("amt").value);
         if (!v) { toast("Введите сумму"); $("amt").focus(); return; }
-        send({ a: "tx", k, amt: v, cat: D.c[cat], cmt: $("cmt").value.trim(), d: day === today ? "" : day, acc });
+        const c = $("cmt").value.trim();
+        if (edit) send({ a: "edit", id: preset.id, amt: v, cat: D.c[cat], cmt: c === (preset.cmt || "") ? null : c });
+        else send({ a: "tx", k, amt: v, cat: D.c[cat], cmt: c, d: day === today ? "" : day, acc });
       };
     }
     draw();
-    focusAmount();
+    if (!preset.amt) focusAmount();
   }
 
-  // ---------- форма: запись из истории ----------
+  // ---------- карточка записи ----------
   function txCard(t) {
     const [e, n] = splitCat(D.c[t[3]]);
     let h = `<div class="row"><span class="txi"><span class="emo">${esc(e)}</span><span><b>${esc(t[4] || n)}</b><br>
       <span class="tx-cat">${esc(n)} · ${fmtDate(t[0].slice(0, 10))}, ${t[0].slice(11)}${t[5] && D.acc.length > 1 ? " · " + esc(t[5]) : ""}</span></span></span>
       <span class="val ${t[1] ? "inc" : ""}" style="font-size:18px">${t[1] ? "+" : "−"}${money(t[2])}</span></div>`;
-    h += `<div class="btns"><button class="btn soft" id="again">🔁 Повторить</button>
+    const same = D.tx.filter(x => x[3] === t[3] && x[1] === t[1] && x[0].slice(0, 7) === t[0].slice(0, 7));
+    if (same.length > 1) h += `<div class="sub" style="margin:4px 0 2px">За ${MON_S[+t[0].slice(5, 7) - 1]} в «${esc(n)}»: ${same.length} записей на ${money(same.reduce((s, x) => s + x[2], 0))}</div>`;
+    h += `<div class="btns three"><button class="btn soft" id="editBtn" ${t[6] ? "" : "disabled"}>✏️ Изменить</button>
+      <button class="btn soft" id="again">🔁 Ещё раз</button>
       <button class="btn danger" id="delBtn" ${t[6] ? "" : "disabled"}>🗑 Удалить</button></div>`;
     openSheet(t[1] ? "Доход" : "Расход", h);
-    $("again").onclick = () => {
-      send({ a: "tx", k: t[1] ? "i" : "e", amt: t[2], cat: D.c[t[3]], cmt: t[4], d: "", acc: null });
-    };
+    $("editBtn").onclick = () => txForm(t[1] ? "i" : "e", { id: t[6], amt: t[2], cat: t[3], cmt: t[4] });
+    $("again").onclick = () => txForm(t[1] ? "i" : "e", { amt: t[2], cat: t[3], cmt: t[4] });
     $("delBtn").onclick = () => confirmAsk("Удалить эту запись?", () => send({ a: "del", id: t[6] }));
   }
 
-  // ---------- формы: цели ----------
+  // ---------- цели ----------
   function goalForm() {
     openSheet("Новая цель", `<input class="field" id="gt" maxlength="60" placeholder="На что копим? Например, «Отпуск»">
+      <div class="pchips">${["✈️ Отпуск", "🛡 Подушка безопасности", "📱 Телефон", "🚗 Машина", "🎁 Подарки"].map(x =>
+        `<button class="chip" data-gt="${x}">${x}</button>`).join("")}</div>
       <div class="flabel">Сколько нужно</div>${amountField("", "100 000")}
       <div class="flabel">К какому сроку (необязательно)</div><input class="field" type="date" id="gdl" min="${today}">
       <button class="btn" id="saveBtn">Создать цель</button>`);
-    setTimeout(() => $("gt").focus(), 280);
+    bindAmount();
+    sheet.querySelectorAll("[data-gt]").forEach(b => b.onclick = () => { $("gt").value = b.dataset.gt; });
     $("saveBtn").onclick = () => {
       const t = $("gt").value.trim(), v = parseAmount($("amt").value);
       if (!t) { toast("Напишите название цели"); return; }
@@ -381,13 +471,13 @@
   }
   function goalMoney(g, wd) {
     const left = Math.max(0, g[1] - g[2]);
+    const q = wd ? [] : [1000, 5000, 10000].filter(x => x < left).map(x => [x]);
+    if (!wd && left > 0) q.push([left, "Вся сумма"]);
     openSheet(wd ? `Снять с «${g[0]}»` : `Отложить на «${g[0]}»`,
       `<div class="sub" style="margin:-6px 2px 10px">${wd ? `На цели: ${money(g[2])}` : `Свободно: ${money(D.free)} · до цели ${money(left)}`}</div>
-      ${amountField()}${!wd && left > 0 ? `<div class="pchips">${[1000, 5000, 10000].filter(x => x < left).map(x =>
-        `<button class="chip" data-q="${x}">${nf.format(x)} ₽</button>`).join("")}<button class="chip" data-q="${left}">Вся сумма</button></div>` : ""}
+      ${amountField()}${q.length ? quickChips(q) : ""}
       <button class="btn" id="saveBtn">${wd ? "Снять" : "Отложить"}</button>`);
-    sheet.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("amt").value = b.dataset.q; });
-    focusAmount();
+    bindAmount(); bindQuick(); focusAmount();
     $("saveBtn").onclick = () => {
       const v = parseAmount($("amt").value);
       if (!v) { toast("Введите сумму"); return; }
@@ -395,26 +485,73 @@
       send({ a: "gm", id: g[4], amt: v, wd: wd ? 1 : 0 });
     };
   }
+  function goalMenu(g) {
+    openSheet(g[0], `<div class="sub" style="margin:-6px 2px 12px">${money(g[2])} из ${money(g[1])}</div>
+      <button class="btn danger" id="gdBtn">🗑 Удалить цель</button>
+      <div class="sub" style="margin:8px 2px 0">Отложенные деньги вернутся в свободные.</div>`);
+    $("gdBtn").onclick = () => confirmAsk(`Удалить цель «${g[0]}»?`, () => send({ a: "gdel", id: g[4] }));
+  }
 
-  // ---------- формы: бюджет и долги ----------
-  function budgetForm() {
-    const cur = D.bud ? D.bud[0] : 0;
+  // ---------- бюджет, лимиты, переводы, долги ----------
+  function avgExpense() {
     const exp = D.m.slice(-4, -1).map(m => m[2]).filter(Boolean);
-    const avg = exp.length ? Math.round(exp.reduce((a, b) => a + b, 0) / exp.length / 1000) * 1000 : 0;
+    return exp.length ? Math.round(exp.reduce((a, b) => a + b, 0) / exp.length / 1000) * 1000 : 0;
+  }
+  function budgetForm() {
+    const cur = D.bud ? D.bud[0] : 0, avg = avgExpense();
     openSheet("Бюджет на месяц", `<div class="sub" style="margin:-6px 2px 10px">Сколько готовы тратить за месяц. Бот посчитает, сколько можно в день.</div>
       ${amountField(cur || "", avg ? nf.format(avg) : "40 000")}
-      ${avg ? `<div class="pchips"><button class="chip" data-q="${avg}">Как обычно: ${nf.format(avg)} ₽</button>
-        <button class="chip" data-q="${Math.round(avg * 0.9 / 1000) * 1000}">На 10% меньше</button></div>` : ""}
+      ${avg ? quickChips([[avg, `Как обычно: ${nf.format(avg)} ₽`], [Math.round(avg * 0.9 / 1000) * 1000, "На 10% меньше"]]) : ""}
       <button class="btn" id="saveBtn">Сохранить</button>
       ${cur ? `<button class="btn danger" id="offBtn" style="margin-top:8px">Убрать бюджет</button>` : ""}`);
-    sheet.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("amt").value = b.dataset.q; });
-    focusAmount();
+    bindAmount(); bindQuick(); focusAmount();
     $("saveBtn").onclick = () => {
       const v = parseAmount($("amt").value);
       if (!v) { toast("Введите сумму"); return; }
       send({ a: "bud", amt: v });
     };
     if ($("offBtn")) $("offBtn").onclick = () => send({ a: "bud", amt: 0 });
+  }
+  function limitForm(ci) {
+    let cat = ci !== undefined ? ci : D.ce[0];
+    const curLim = () => (D.l.find(l => l[0] === cat) || [0, 0])[1];
+    const lastMonth = c => ((D.cm[prevYM(today.slice(0, 7))] || []).find(r => r[0] === c) || [0, 0])[1];
+    function draw() {
+      const lm = lastMonth(cat), cur = curLim();
+      openSheet("Лимит на категорию", `<div class="sub" style="margin:-6px 2px 10px">Бот предупредит, когда потратите 80% лимита.</div>
+        ${catGrid(D.ce, cat)}${amountField(cur || "", lm ? nf.format(Math.round(lm / 100) * 100) : "5 000")}
+        ${lm ? quickChips([[Math.round(lm / 100) * 100, `Как в прошлом месяце: ${money(lm)}`], [Math.round(lm * 0.8 / 100) * 100, "На 20% меньше"]]) : ""}
+        <button class="btn" id="saveBtn">Сохранить лимит</button>
+        ${cur ? `<button class="btn danger" id="offBtn" style="margin-top:8px">Убрать лимит</button>` : ""}`);
+      bindAmount(); bindQuick();
+      sheet.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => { cat = +b.dataset.ci; draw(); });
+      $("saveBtn").onclick = () => {
+        const v = parseAmount($("amt").value);
+        if (!v) { toast("Введите сумму"); return; }
+        send({ a: "lim", cat: D.c[cat], amt: v });
+      };
+      if ($("offBtn")) $("offBtn").onclick = () => send({ a: "lim", cat: D.c[cat], amt: 0 });
+    }
+    draw();
+  }
+  function transferForm() {
+    let from = D.acc[0][3], to = D.acc[1][3];
+    function draw() {
+      const v = $("amt") ? $("amt").value : "";
+      const pick = (sel, key) => D.acc.map(a => `<button class="chip ${a[3] === sel ? "on" : ""}" data-${key}="${a[3]}">${esc(a[0])} · ${money(a[1])}</button>`).join("");
+      openSheet("Перевод между счетами", `<div class="flabel">Откуда</div><div class="pchips">${pick(from, "from")}</div>
+        <div class="flabel">Куда</div><div class="pchips">${pick(to, "to")}</div>
+        ${amountField(esc(v))}<button class="btn" id="saveBtn">Перевести</button>`);
+      bindAmount();
+      sheet.querySelectorAll("[data-from]").forEach(b => b.onclick = () => { from = +b.dataset.from; if (from === to) to = D.acc.find(a => a[3] !== from)[3]; draw(); });
+      sheet.querySelectorAll("[data-to]").forEach(b => b.onclick = () => { to = +b.dataset.to; if (from === to) from = D.acc.find(a => a[3] !== to)[3]; draw(); });
+      $("saveBtn").onclick = () => {
+        const amount = parseAmount($("amt").value);
+        if (!amount) { toast("Введите сумму"); return; }
+        send({ a: "tr", from, to, amt: amount });
+      };
+    }
+    draw();
   }
   function debtForm() {
     let dir = "lent";
@@ -424,9 +561,9 @@
       ${amountField()}
       <div class="flabel">Вернуть до (необязательно)</div><input class="field" type="date" id="ddue" min="${today}">
       <button class="btn" id="saveBtn">Записать</button>`);
+    bindAmount();
     sheet.querySelectorAll("[data-dir]").forEach(b => b.onclick = () => {
       dir = b.dataset.dir; sheet.querySelectorAll("[data-dir]").forEach(x => x.classList.toggle("on", x === b)); });
-    setTimeout(() => $("dp").focus(), 280);
     $("saveBtn").onclick = () => {
       const p = $("dp").value.trim(), v = parseAmount($("amt").value);
       if (!p) { toast("Напишите, кто"); return; }
@@ -434,15 +571,19 @@
       send({ a: "debt", dir, p, amt: v, due: $("ddue").value || "" });
     };
   }
-  function debtReturn(d) {
-    openSheet(d[0] ? `${d[1]} возвращает долг` : `Возвращаю долг: ${d[1]}`,
-      `<div class="sub" style="margin:-6px 2px 10px">Осталось: ${money(d[2])}</div>${amountField(d[2])}
-      <button class="btn" id="saveBtn">Записать возврат</button>`);
+  function debtCard(d) {
+    openSheet(d[0] ? `${d[1]} должен вам` : `Вы должны: ${d[1]}`,
+      `<div class="sub" style="margin:-6px 2px 10px">Осталось ${money(d[2])}${d[3] ? " · вернуть до " + fmtDate(d[3]) : ""}</div>
+      <div class="flabel">Сколько вернули</div>${amountField(d[2])}
+      <button class="btn" id="saveBtn">✅ Записать возврат</button>
+      <button class="btn danger" id="ddBtn" style="margin-top:8px">🗑 Удалить запись о долге</button>`);
+    bindAmount();
     $("saveBtn").onclick = () => {
       const v = parseAmount($("amt").value);
       if (!v) { toast("Введите сумму"); return; }
       send({ a: "dr", id: d[4], amt: Math.min(v, d[2]) });
     };
+    $("ddBtn").onclick = () => confirmAsk("Удалить запись о долге? Возврат при этом не записывается.", () => send({ a: "ddel", id: d[4] }));
   }
 
   // ---------- общие элементы ----------
@@ -452,35 +593,105 @@
     return `<div class="meter ${cls}"><div style="width:${Math.min(100, pct * 100).toFixed(1)}%"></div></div>`;
   }
   function ring(pct, size) {
-    const r = size / 2 - 4, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, pct));
+    const r = size / 2 - 5, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, pct));
     return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="6"/>
-      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"
-        stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
-      <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="var(--text)">${Math.round(p * 100)}%</text></svg>`;
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="7"/>
+      ${p > 0 ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"
+        stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}
+      <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="var(--text)">${Math.round(p * 100)}%</text></svg>`;
   }
-  function txRow(t, i) {
+  function txRow(t, i, withDate) {
     const [e, n] = splitCat(D.c[t[3]]);
     return `<div class="row tap" data-tx="${i}"><span class="txi"><span class="emo">${esc(e)}</span>
-      <span class="name">${esc(t[4] || n)}<br><span class="tx-cat">${esc(n)} · ${t[0].slice(11)}${D.acc.length > 1 && t[5] ? " · " + esc(t[5]) : ""}</span></span></span>
+      <span class="name">${esc(t[4] || n)}<br><span class="tx-cat">${esc(n)} · ${withDate ? fmtDate(t[0].slice(0, 10)) : t[0].slice(11)}${D.acc.length > 1 && t[5] ? " · " + esc(t[5]) : ""}</span></span></span>
       <span class="val ${t[1] ? "inc" : ""}">${t[1] ? "+" : "−"}${money(t[2])}</span></div>`;
+  }
+  function delta(cur, prev, goodWhenDown) {
+    if (!prev || !cur) return "";
+    const p = Math.round((cur - prev) / prev * 100);
+    if (!p) return `<span class="muted">как в прошлом</span>`;
+    const bad = goodWhenDown ? p > 0 : p < 0;
+    return `<span class="${bad ? "up-bad" : "up-good"}">${p > 0 ? "▲" : "▼"} ${Math.abs(p)}%</span>`;
+  }
+
+  // Накопленные расходы за месяц на фоне бюджета: белая линия на карточке баланса
+  function sparkline() {
+    const dm = D.dm || [];
+    if (dm.length < 2) return "";
+    const W = 300, H = 46, n = daysIn(today.slice(0, 7));
+    let acc = 0; const pts = dm.map(v => (acc += v));
+    const budget = D.bud ? D.bud[0] : 0;
+    const max = Math.max(acc, budget * dm.length / n * 1.1, 1);
+    const X = i => (i / (n - 1)) * W, Y = v => H - 3 - (v / max) * (H - 8);
+    const path = pts.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+    const area = `${path} L${X(pts.length - 1).toFixed(1)},${H} L0,${H} Z`;
+    let ideal = "";
+    if (budget) ideal = `<line x1="0" y1="${Y(0)}" x2="${X(n - 1)}" y2="${Y(budget * (n - 1) / n).toFixed(1)}" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    const lx = X(pts.length - 1), ly = Y(acc);
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      ${ideal}<path d="${area}" fill="url(#sg)"/><path d="${path}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <circle cx="${lx}" cy="${ly}" r="3.5" fill="#fff"/></svg>
+      <div class="spark-l"><span>Расходы с 1-го числа</span><span>${budget ? "пунктир — бюджет" : ""}</span></div>`;
+  }
+
+  // ---------- подсказки на главной ----------
+  function insights() {
+    const out = [];
+    const ym = today.slice(0, 7), day = +today.slice(8, 10), n = daysIn(ym);
+    const cur = D.m[D.m.length - 1] || [ym, 0, 0], prev = D.m[D.m.length - 2];
+    if (day >= 5 && cur[2] > 0) {
+      const fc = cur[2] / day * n;
+      let t = `К концу месяца расходы будут около <b>${money(fc)}</b>`;
+      if (D.bud) t += fc > D.bud[0] ? `, это больше бюджета на ${money(fc - D.bud[0])}` : `, в бюджет укладываетесь`;
+      else if (prev && prev[2]) t += fc > prev[2] ? `, больше чем в ${MON_P[+prev[0].slice(5, 7) - 1]}` : `, меньше чем в ${MON_P[+prev[0].slice(5, 7) - 1]}`;
+      out.push(["🔮", t + "."]);
+    }
+    if (day >= 7 && D.cm[ym] && D.cm[prevYM(ym)]) {
+      const pm = Object.fromEntries(D.cm[prevYM(ym)].map(r => [r[0], r[1]]));
+      let best = null;
+      for (const [ci, s] of D.cm[ym]) {
+        const pace = s / day * n, p = pm[ci];
+        if (p >= 1000 && pace > p * 1.25 && pace - p > 1000 && (!best || pace - p > best[2])) best = [ci, pace / p - 1, pace - p];
+      }
+      if (best) out.push([splitCat(D.c[best[0]])[0], `На «${esc(splitCat(D.c[best[0]])[1])}» в этом месяце уходит больше обычного: примерно на ${Math.round(best[1] * 100)}%.`]);
+    }
+    if (prev && prev[1] > 0) {
+      const r = (prev[1] - prev[2]) / prev[1];
+      const mn = MON_P[+prev[0].slice(5, 7) - 1];
+      out.push(r > 0 ? ["💰", `В ${mn} осталось ${Math.round(r * 100)}% доходов: <b>${money(prev[1] - prev[2])}</b>.`]
+        : ["⚠️", `В ${mn} расходы превысили доходы на <b>${money(prev[2] - prev[1])}</b>.`]);
+    }
+    if (D.s >= 3) out.push(["🔥", `Ведёте учёт <b>${D.s} дн. подряд</b>. Так держать!`]);
+    return out.slice(0, 3);
   }
 
   // ---------- Главная ----------
   function home() {
     const cur = D.m[D.m.length - 1] || ["", 0, 0];
-    const mname = MONTHS[+cur[0].slice(5, 7) - 1] || "месяц";
-    let h = `<div class="hero">${canSend ? `<button class="refresh" id="refresh" aria-label="Обновить">🔄</button>` : ""}
-      <div class="lbl">Свободно</div><div class="big">${money(D.free)}</div>
-      <div class="meta">${D.saved > 0 ? `На целях ${money(D.saved)} · ` : ""}обновлено ${esc(D.at.slice(8, 10) + "." + D.at.slice(5, 7) + " в " + D.at.slice(11))}</div>
-      <div class="pills"><div class="pill"><div class="k">Доходы, ${mname}</div><div class="v">${money(cur[1])}</div></div>
-      <div class="pill"><div class="k">Расходы, ${mname}</div><div class="v">${money(cur[2])}</div></div></div></div>`;
+    const todaySpent = (D.dm || [])[+today.slice(8, 10) - 1] || 0;
+    let h = `<div class="top"><div><div class="dt">${WD[now.getDay()]}, ${fmtDate(today)}</div><div class="ttl">Учёт денег</div></div>
+      ${canSend ? `<button class="iconbtn" id="refresh" aria-label="Обновить данные">🔄</button>` : ""}</div>`;
+    h += `<div class="hero"><div class="lbl">Свободно</div><div class="big">${money(D.free)}</div>
+      <div class="meta">${D.saved > 0 ? `На целях ${money(D.saved)} · ` : ""}данные на ${esc(D.at.slice(11))}</div>
+      ${sparkline()}
+      <div class="pills"><div class="pill"><div class="k">Доходы</div><div class="v">${money(cur[1])}</div></div>
+      <div class="pill"><div class="k">Расходы</div><div class="v">${money(cur[2])}</div></div>
+      <div class="pill"><div class="k">Сегодня</div><div class="v">${money(todaySpent)}</div></div></div></div>`;
 
     h += `<div class="actions">
       <button class="act" data-do="exp"><span class="ic e">➖</span>Расход</button>
       <button class="act" data-do="inc"><span class="ic i">➕</span>Доход</button>
       <button class="act" data-do="goal"><span class="ic g">🎯</span>Цель</button>
       <button class="act" data-do="debt"><span class="ic d">🤝</span>Долг</button></div>`;
+
+    if (D.fav && D.fav.length) {
+      h += `<h2 style="margin-top:6px">Быстро добавить</h2><div class="favs">` + D.fav.map((f, i) => {
+        const [e, n] = splitCat(D.c[f[1]]);
+        return `<button class="fav" data-fav="${i}"><span class="emo">${esc(e)}</span><span><div class="n">${esc(f[2] || n)}</div>
+          <div class="a">${f[0] ? "+" : ""}${money(f[3])}</div></span></button>`;
+      }).join("") + `</div>`;
+    }
 
     if (D.bud) {
       const [b, spent, leftToday, leftMonth, days] = D.bud;
@@ -495,54 +706,78 @@
       h += `<div class="card cta" data-do="bud"><span class="emo">🎯</span><span><span class="t">Поставить бюджет на месяц</span><br>
         <span class="sub">Бот подскажет, сколько можно тратить в день</span></span><span class="chev">›</span></div>`;
     }
-    if (D.s >= 2) h += `<div class="card">🔥 Ведёте учёт <b>${D.s} дн. подряд</b>. Так держать!</div>`;
 
-    h += `<h2>Последние записи${D.tx.length ? `<button class="link" data-go="hist">Все</button>` : ""}</h2>`;
-    h += D.tx.length ? `<div class="card">${D.tx.slice(0, 5).map((t, i) => txRow(t, i)).join("")}</div>`
+    const ins = insights();
+    if (ins.length) h += `<h2>Подсказки</h2><div class="card">` + ins.map(([e, t]) =>
+      `<div class="ins"><span class="emo">${e}</span><div>${t}</div></div>`).join("") + `</div>`;
+
+    h += `<h2>Последние записи${D.tx.length ? `<button class="link" data-go="hist">Все ›</button>` : ""}</h2>`;
+    h += D.tx.length ? `<div class="card">${D.tx.slice(0, 5).map((t, i) => txRow(t, i, true)).join("")}</div>`
       : `<div class="card empty">Записей пока нет.<br>Нажмите «➖ Расход», чтобы добавить первую.</div>`;
 
     if (D.acc.length) {
-      h += `<h2>Счета</h2><div class="card">` + D.acc.map(a =>
-        `<div class="row"><span class="name">${esc(a[0])}${a[2] && D.acc.length > 1 ? " ⭐" : ""}</span><span class="val">${money(a[1])}</span></div>`).join("") + `</div>`;
+      h += `<h2>Счета${D.acc.length > 1 ? `<button class="link" data-do="tr">🔄 Перевод</button>` : ""}</h2><div class="card">` + D.acc.map(a =>
+        `<div class="row"><span class="name">${esc(a[0])}${a[2] && D.acc.length > 1 ? `<span class="badge">основной</span>` : ""}</span><span class="val">${money(a[1])}</span></div>`).join("") + `</div>`;
     }
-    if (D.l.length) {
-      h += `<h2>Лимиты на месяц</h2><div class="card">` + D.l.map(([ci, lim, sp]) => {
-        const mark = sp > lim ? "🔴 " : sp >= lim * 0.8 ? "⚠️ " : "";
-        return `<div style="padding:8px 0"><div class="goal-top"><span class="name">${mark}${esc(D.c[ci])}</span>
-          <span class="val">${money(sp)} <span class="muted">из ${money(lim)}</span></span></div>${meter(sp, lim)}</div>`;
-      }).join("") + `</div>`;
-    }
+    if (D.l.length) h += `<h2>Лимиты на месяц<button class="link" data-do="lim">＋ Лимит</button></h2>` + limitsCard();
     return h;
+  }
+  function limitsCard() {
+    return `<div class="card">` + D.l.map(([ci, lim, sp]) => {
+      const mark = sp > lim ? "🔴 " : sp >= lim * 0.8 ? "⚠️ " : "";
+      return `<div class="tap" data-lim="${ci}" style="padding:8px 0;cursor:pointer"><div class="goal-top"><span class="name">${mark}${esc(D.c[ci])}</span>
+        <span class="val">${money(sp)} <span class="muted">из ${money(lim)}</span></span></div>${meter(sp, lim)}</div>`;
+    }).join("") + `</div>`;
   }
 
   // ---------- Аналитика ----------
   let catMonth = null;
   function stats() {
     const months = Object.keys(D.cm).sort().reverse();
-    if (!months.length) return `<div class="card empty">Пока нет расходов.<br>Добавьте траты, и здесь появятся графики.</div>`;
+    let h = `<div class="top"><div class="ttl">Аналитика</div></div>`;
+    if (!months.length) return h + `<div class="card empty">Пока нет расходов.<br>Добавьте траты, и здесь появятся графики.</div>`;
     if (!catMonth || !D.cm[catMonth]) catMonth = months[0];
-    let h = `<div class="chips">` + months.map(m =>
+    h += `<div class="chips">` + months.map(m =>
       `<button class="chip ${m === catMonth ? "on" : ""}" data-month="${m}">${MONTHS[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</button>`).join("") + `</div>`;
 
     const rows = D.cm[catMonth];
     const total = rows.reduce((s, r) => s + r[1], 0);
     const mrow = D.m.find(m => m[0] === catMonth) || [catMonth, 0, total];
+    const prow = D.m.find(m => m[0] === prevYM(catMonth));
     const isCur = catMonth === today.slice(0, 7);
-    const [yy, mm] = catMonth.split("-").map(Number);
-    const days = isCur ? +today.slice(8, 10) : new Date(yy, mm, 0).getDate();
-    h += `<div class="tiles"><div class="tile"><div class="sub">В среднем в день</div><div class="v">${money(total / days)}</div></div>
-      <div class="tile"><div class="sub">${mrow[1] >= mrow[2] ? "Осталось от доходов" : "Расходы больше доходов на"}</div>
-      <div class="v ${mrow[1] >= mrow[2] ? "inc" : ""}">${money(Math.abs(mrow[1] - mrow[2]))}</div></div></div>`;
+    const n = daysIn(catMonth), days = isCur ? +today.slice(8, 10) : n;
+    const fc = isCur && days >= 3 ? total / days * n : 0;
+    h += `<div class="tiles">
+      <div class="tile"><div class="sub">Расходы</div><div class="v">${money(total)}</div><div class="d">${isCur ? "" : delta(total, prow && prow[2], true)}</div></div>
+      <div class="tile"><div class="sub">Доходы</div><div class="v inc">${money(mrow[1])}</div><div class="d">${isCur ? "" : delta(mrow[1], prow && prow[1], false)}</div></div>
+      <div class="tile"><div class="sub">В среднем в день</div><div class="v">${money(total / days)}</div></div>
+      <div class="tile"><div class="sub">${fc ? "Прогноз на месяц" : mrow[1] >= mrow[2] ? "Осталось от доходов" : "Расходы больше доходов"}</div>
+        <div class="v ${!fc && mrow[1] >= mrow[2] ? "inc" : ""}">${money(fc || Math.abs(mrow[1] - mrow[2]))}</div></div></div>`;
 
+    if (isCur && D.dm && D.dm.length) h += `<h2>Расходы по дням</h2><div class="card">${dailyBars(D.dm, n)}
+      <div class="legend"><span><span class="legend-dot" style="background:var(--exp)"></span>Расходы за день</span>
+      ${D.bud ? `<span><span class="legend-dot" style="background:var(--critical)"></span>Больше нормы</span>
+      <span><span class="legend-dot" style="background:var(--hint)"></span>Норма в день ${money(D.bud[0] / n)}</span>` : ""}</div></div>`;
+
+    const prevCat = Object.fromEntries((D.cm[prevYM(catMonth)] || []).map(r => [r[0], r[1]]));
     const top = rows.slice(0, 7);
     const rest = rows.slice(7).reduce((s, r) => s + r[1], 0);
-    const items = top.map((r, i) => ({ name: D.c[r[0]], v: r[1], color: css(SERIES[i]) }));
-    if (rest > 0) items.push({ name: "Остальное", v: rest, color: css("--other") });
-    h += `<div class="card"><div class="donut-wrap">${donut(items, total)}
+    const items = top.map((r, i) => ({ ci: r[0], name: D.c[r[0]], v: r[1], color: css(SERIES[i]) }));
+    if (rest > 0) items.push({ ci: -1, name: "Остальное", v: rest, color: css("--other") });
+    h += `<h2>Куда ушли деньги</h2><div class="card"><div class="donut-wrap">${donut(items, total)}
       <div class="donut-center"><div class="sub">Расходы</div><div class="v">${money(total)}</div></div></div>`;
-    h += items.map((it, i) => `<div class="row" data-seg="${i}"><span class="lg-name"><span class="legend-dot" style="background:${it.color}"></span>
-      <span class="name">${esc(it.name)}</span></span><span class="val">${money(it.v)}<span class="pct">${Math.round(it.v / total * 100)}%</span></span></div>`).join("");
-    h += `</div>`;
+    h += items.map((it, i) => `<div class="row ${it.ci >= 0 ? "tap" : ""}" data-seg="${i}" ${it.ci >= 0 ? `data-catgo="${it.ci}"` : ""}>
+      <span class="lg-name"><span class="legend-dot" style="background:${it.color}"></span><span class="name">${esc(it.name)}</span></span>
+      <span class="val">${money(it.v)}<span class="pct">${Math.round(it.v / total * 100)}%${!isCur && it.ci >= 0 && prevCat[it.ci] ? " · " + delta(it.v, prevCat[it.ci], true) : ""}</span></span></div>`).join("");
+    h += `<div class="sub" style="margin-top:6px">Нажмите на категорию, чтобы увидеть её записи.</div></div>`;
+
+    const big = D.tx.filter(t => !t[1] && t[0].slice(0, 7) === catMonth).map(t => [t, D.tx.indexOf(t)])
+      .sort((a, b) => b[0][2] - a[0][2]).slice(0, 5);
+    if (big.length) h += `<h2>Самые крупные траты</h2><div class="card">${big.map(([t, i]) => txRow(t, i, true)).join("")}</div>`;
+
+    h += `<h2>Лимиты на месяц<button class="link" data-do="lim">＋ Лимит</button></h2>`;
+    h += D.l.length ? limitsCard() : `<div class="card cta" data-do="lim"><span class="emo">⚙️</span><span><span class="t">Поставить лимит на категорию</span><br>
+      <span class="sub">Например, не больше 8 000 ₽ на кафе в месяц</span></span><span class="chev">›</span></div>`;
 
     h += `<h2>Доходы и расходы по месяцам</h2><div class="card">${monthBars(D.m)}
       <div class="legend"><span><span class="legend-dot" style="background:var(--inc)"></span>Доходы</span>
@@ -579,6 +814,32 @@
     return 10 * p;
   }
   const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".0", "") + " млн" : v >= 1e3 ? Math.round(v / 1e3) + "к" : String(Math.round(v));
+  const rbar = (x, y0, w, h, color) => {
+    if (h <= 0) return "";
+    const y = y0 - h, r = Math.min(4, w / 2, h);
+    return `<path d="M${x},${y0} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y0} Z" fill="${color}"/>`;
+  };
+  function dailyBars(dm, n) {
+    const W = 340, H = 150, padL = 30, padB = 18, padT = 6;
+    const norm = D.bud ? D.bud[0] / n : 0;
+    const max = niceMax(Math.max(1, norm * 1.2, ...dm));
+    const plotW = W - padL - 2, plotH = H - padB - padT, gw = plotW / n, bw = Math.max(2, gw - 3);
+    let g = "";
+    for (let i = 0; i <= 2; i++) {
+      const y = padT + plotH - plotH * i / 2;
+      g += `<line x1="${padL}" x2="${W - 2}" y1="${y}" y2="${y}" stroke="var(--line)"/>
+        <text x="${padL - 5}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--hint)">${short(max * i / 2)}</text>`;
+    }
+    dm.forEach((v, i) => {
+      const x = padL + gw * i + (gw - bw) / 2, h = v > 0 ? Math.max(2, plotH * v / max) : 0;
+      const over = norm && v > norm;
+      g += `<g class="mbar" data-tip="${i + 1} ${MON_G[+today.slice(5, 7) - 1]}: ${money(v)}">${rbar(x, padT + plotH, bw, h, over ? "var(--critical)" : "var(--exp)")}
+        <rect x="${padL + gw * i}" y="${padT}" width="${gw}" height="${plotH}" fill="transparent"/></g>`;
+    });
+    for (const d of [1, 10, 20, n]) g += `<text x="${padL + gw * (d - 1) + gw / 2}" y="${H - 4}" text-anchor="middle" font-size="10" fill="var(--hint)">${d}</text>`;
+    if (norm) { const y = padT + plotH - plotH * norm / max; g += `<line x1="${padL}" x2="${W - 2}" y1="${y}" y2="${y}" stroke="var(--hint)" stroke-dasharray="4 3"/>`; }
+    return `<svg class="dbars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Расходы по дням">${g}</svg>`;
+  }
   function monthBars(M) {
     const first = M.findIndex(m => m[1] || m[2]);
     const data = first >= 0 ? M.slice(first) : M.slice(-6);
@@ -592,16 +853,11 @@
       g += `<line x1="${padL}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>
         <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--hint)">${short(max * i / 2)}</text>`;
     }
-    const bar = (x, v, color) => {
-      const h = v > 0 ? Math.max(2, plotH * v / max) : 0;
-      const y = padT + plotH - h, r = Math.min(4, bw / 2, h);
-      if (!h) return "";
-      return `<path d="M${x},${padT + plotH} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${padT + plotH} Z" fill="${color}"/>`;
-    };
+    const hh = v => v > 0 ? Math.max(2, plotH * v / max) : 0;
     data.forEach((m, i) => {
       const x = padL + gw * i + (gw - bw * 2 - 2) / 2;
       const label = `${MONTHS[+m[0].slice(5, 7) - 1]} ${m[0].slice(0, 4)}: доходы ${money(m[1])}, расходы ${money(m[2])}`;
-      g += `<g class="mbar" data-tip="${esc(label)}">${bar(x, m[1], "var(--inc)")}${bar(x + bw + 2, m[2], "var(--exp)")}
+      g += `<g class="mbar" data-tip="${esc(label)}">${rbar(x, padT + plotH, bw, hh(m[1]), "var(--inc)")}${rbar(x + bw + 2, padT + plotH, bw, hh(m[2]), "var(--exp)")}
         <rect x="${padL + gw * i}" y="${padT}" width="${gw}" height="${plotH + padB}" fill="transparent"/></g>
         <text x="${padL + gw * i + gw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="var(--hint)">${MON_S[+m[0].slice(5, 7) - 1]}</text>`;
     });
@@ -618,7 +874,8 @@
   let q = "", qCat = -1, qKind = "all";
   function history() {
     const usedCats = [...new Set(D.tx.map(t => t[3]))];
-    let h = `<input class="search" id="q" type="search" placeholder="🔍 Поиск: такси, кафе…" value="${esc(q)}">`;
+    let h = `<div class="top"><div class="ttl">История</div></div>`;
+    h += `<input class="search" id="q" type="search" placeholder="🔍 Поиск: такси, кафе, 500…" value="${esc(q)}">`;
     h += `<div class="chips">` + [["all", "Все"], ["e", "Расходы"], ["i", "Доходы"]].map(([k, n]) =>
       `<button class="chip ${qKind === k ? "on" : ""}" data-kind="${k}">${n}</button>`).join("") +
       usedCats.map(ci => `<button class="chip ${qCat === ci ? "on" : ""}" data-cat="${ci}">${esc(D.c[ci])}</button>`).join("") + `</div>`;
@@ -627,9 +884,10 @@
   }
   function txList() {
     const ql = q.trim().toLowerCase();
+    const num = parseFloat(ql.replace(",", "."));
     const list = D.tx.map((t, i) => [t, i]).filter(([t]) => (qCat < 0 || t[3] === qCat) &&
       (qKind === "all" || (qKind === "i") === !!t[1]) &&
-      (!ql || (t[4] + " " + D.c[t[3]] + " " + t[5]).toLowerCase().includes(ql)));
+      (!ql || (t[4] + " " + D.c[t[3]] + " " + t[5]).toLowerCase().includes(ql) || (!isNaN(num) && Math.round(t[2]) === Math.round(num))));
     if (!list.length) return `<div class="card empty">Ничего не найдено</div>`;
     const exp = list.filter(([t]) => !t[1]).reduce((s, [t]) => s + t[2], 0);
     const inc = list.filter(([t]) => t[1]).reduce((s, [t]) => s + t[2], 0);
@@ -656,7 +914,10 @@
 
   // ---------- Цели и долги ----------
   function goals() {
-    let h = `<h2 style="margin-top:4px">Цели<button class="link" data-do="goal">＋ Новая</button></h2>`;
+    let h = `<div class="top"><div class="ttl">Цели и долги</div></div>`;
+    const totalT = D.g.reduce((s, g) => s + g[1], 0), totalS = D.g.reduce((s, g) => s + g[2], 0);
+    if (D.g.length > 1) h += `<div class="card"><div class="goal-top"><b>Всего на целях</b><span class="val">${money(totalS)} <span class="muted">из ${money(totalT)}</span></span></div>${meter(totalS, totalT)}</div>`;
+    h += `<h2 style="margin-top:8px">Цели<button class="link" data-do="goal">＋ Новая</button></h2>`;
     if (!D.g.length) h += `<div class="card cta" data-do="goal"><span class="emo">🎯</span><span><span class="t">Заведите первую цель</span><br>
       <span class="sub">Отпуск, подушка безопасности, новый телефон</span></span><span class="chev">›</span></div>`;
     else h += D.g.map((g, gi) => {
@@ -664,13 +925,13 @@
       const left = Math.max(0, target - saved);
       let extra = left > 0 ? `Осталось ${money(left)}` : "🎉 Цель достигнута!";
       if (deadline && left > 0) {
-        const dl = new Date(deadline + "T00:00:00"), now = new Date();
+        const dl = new Date(deadline + "T00:00:00");
         const months = Math.max(1, (dl.getFullYear() - now.getFullYear()) * 12 + dl.getMonth() - now.getMonth());
-        extra += ` · до ${fmtDate(deadline)}, по ${money(left / months)} в месяц`;
+        extra += `<br>до ${fmtDate(deadline)} · по ${money(left / months)} в месяц`;
       }
-      return `<div class="card"><div style="display:flex;gap:14px;align-items:center">${ring(saved / target, 58)}
-        <div style="min-width:0"><b>${esc(title)}</b><div class="sub">${money(saved)} из ${money(target)}</div>
-        <div class="sub">${extra}</div></div></div>
+      return `<div class="card"><div style="display:flex;gap:14px;align-items:center">${ring(saved / target, 64)}
+        <div style="min-width:0;flex:1"><b>${esc(title)}</b><div class="sub">${money(saved)} из ${money(target)}</div>
+        <div class="sub">${extra}</div></div>${g[4] ? `<button class="x" data-gmenu="${gi}" aria-label="Ещё">⋯</button>` : ""}</div>
         ${g[4] ? `<div class="btns"><button class="btn" data-gdep="${gi}">💵 Отложить</button>
         <button class="btn soft" data-gwd="${gi}" ${saved > 0 ? "" : "disabled"}>Снять</button></div>` : ""}</div>`;
     }).join("");
@@ -684,10 +945,10 @@
         <div class="tile"><div class="sub">Вы должны</div><div class="v">${money(owe)}</div></div></div><div class="card">`;
       h += D.d.map((d, di) => {
         const [lent, person, left, due] = d;
-        const late = due && due < today ? " · ⏰ срок прошёл" : "";
+        const late = due && due < today;
         return `<div class="row ${d[4] ? "tap" : ""}" data-debt="${di}"><span class="txi"><span class="emo">${lent ? "🟢" : "🔴"}</span>
           <span class="name">${lent ? "Дали " : "Взяли у "}${esc(person)}<br>
-          <span class="tx-cat">${due ? "до " + fmtDate(due) + late : "без срока"}</span></span></span>
+          <span class="tx-cat">${due ? (late ? "⏰ срок прошёл " : "до ") + fmtDate(due) : "без срока"}</span></span></span>
           <span class="val">${money(left)}${d[4] ? ` <span class="chev">›</span>` : ""}</span></div>`;
       }).join("") + `</div>`;
     }
@@ -720,14 +981,21 @@
   function hideTip() { tip.style.display = "none"; }
   document.addEventListener("scroll", hideTip, true);
 
-  const DO = { exp: () => txForm("e"), inc: () => txForm("i"), goal: goalForm, debt: debtForm, bud: budgetForm };
+  const DO = { exp: () => txForm("e"), inc: () => txForm("i"), goal: goalForm, debt: debtForm, bud: budgetForm,
+    lim: () => limitForm(), tr: transferForm };
+  function bindTx() { app.querySelectorAll("[data-tx]").forEach(r => r.onclick = () => txCard(D.tx[+r.dataset.tx])); }
   function bind() {
     app.querySelectorAll("[data-do]").forEach(b => b.onclick = e => { e.stopPropagation(); DO[b.dataset.do](); });
     app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-    app.querySelectorAll("[data-tx]").forEach(r => r.onclick = () => txCard(D.tx[+r.dataset.tx]));
+    bindTx();
+    app.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => {
+      const f = D.fav[+b.dataset.fav]; txForm(f[0] ? "i" : "e", { amt: f[3], cat: f[1], cmt: f[2] }); });
     app.querySelectorAll("[data-gdep]").forEach(b => b.onclick = () => goalMoney(D.g[+b.dataset.gdep], false));
     app.querySelectorAll("[data-gwd]").forEach(b => b.onclick = () => goalMoney(D.g[+b.dataset.gwd], true));
-    app.querySelectorAll("[data-debt]").forEach(r => { const d = D.d[+r.dataset.debt]; if (d[4]) r.onclick = () => debtReturn(d); });
+    app.querySelectorAll("[data-gmenu]").forEach(b => b.onclick = () => goalMenu(D.g[+b.dataset.gmenu]));
+    app.querySelectorAll("[data-debt]").forEach(r => { const d = D.d[+r.dataset.debt]; if (d[4]) r.onclick = () => debtCard(d); });
+    app.querySelectorAll("[data-lim]").forEach(r => r.onclick = () => limitForm(+r.dataset.lim));
+    app.querySelectorAll("[data-catgo]").forEach(r => r.onclick = () => { qCat = +r.dataset.catgo; qKind = "all"; q = ""; go("hist"); });
     const rf = $("refresh");
     if (rf) rf.onclick = () => send({ a: "refresh" });
     app.querySelectorAll("[data-month]").forEach(b => b.onclick = () => { catMonth = b.dataset.month; render(); });
@@ -743,7 +1011,7 @@
     const focus = i => { segs.forEach(s => s.style.opacity = (i < 0 || +s.dataset.i === i) ? 1 : 0.3); };
     segs.forEach(s => {
       const i = +s.dataset.i, r = rows[i];
-      const text = r ? r.querySelector(".name").textContent + ": " + r.querySelector(".val").textContent : "";
+      const text = r ? r.querySelector(".name").textContent + ": " + money(+(r.querySelector(".val").firstChild.textContent.replace(/[^\d]/g, ""))) : "";
       s.addEventListener("pointerenter", e => { focus(i); showTip(text, e.clientX, e.clientY); });
       s.addEventListener("pointerdown", e => { focus(i); showTip(text, e.clientX, e.clientY); });
       s.addEventListener("pointerleave", () => { focus(-1); hideTip(); });
@@ -753,12 +1021,12 @@
       r.addEventListener("pointerleave", () => focus(-1));
     });
     app.querySelectorAll(".mbar").forEach(g => {
-      const on = e => { app.querySelectorAll(".mbar").forEach(o => o.style.opacity = o === g ? 1 : 0.45); showTip(g.dataset.tip, e.clientX, e.clientY); };
+      const grp = g.closest("svg");
+      const on = e => { grp.querySelectorAll(".mbar").forEach(o => o.style.opacity = o === g ? 1 : 0.45); showTip(g.dataset.tip, e.clientX, e.clientY); };
       g.addEventListener("pointerenter", on); g.addEventListener("pointerdown", on);
-      g.addEventListener("pointerleave", () => { app.querySelectorAll(".mbar").forEach(o => o.style.opacity = 1); hideTip(); });
+      g.addEventListener("pointerleave", () => { grp.querySelectorAll(".mbar").forEach(o => o.style.opacity = 1); hideTip(); });
     });
   }
-  function bindTx() { app.querySelectorAll("[data-tx]").forEach(r => r.onclick = () => txCard(D.tx[+r.dataset.tx])); }
 
   document.querySelectorAll("#nav button").forEach(b => b.onclick = () => go(b.dataset.p));
   document.addEventListener("pointerdown", e => { if (!e.target.closest(".seg-path,.mbar")) hideTip(); });
@@ -774,9 +1042,9 @@
   }
   decode(raw).then(d => {
     D = d;
-    D.ce = D.ce || []; D.ci = D.ci || [];
+    D.ce = D.ce || []; D.ci = D.ci || []; D.fav = D.fav || []; D.dm = D.dm || [];
     render();
-  }).catch(() => { app.innerHTML = `<div class="err">Не удалось прочитать данные. Откройте приложение из бота ещё раз.</div>`; });
+  }).catch(e => { console.error(e); app.innerHTML = `<div class="err">Не удалось прочитать данные. Откройте приложение из бота ещё раз.</div>`; });
 })();
 </script>
 </body>
